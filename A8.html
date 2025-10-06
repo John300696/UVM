@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Panel de Pobreza México 2008-2018</title>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+      // Cargar paquetes
+      google.charts.load('current', {'packages':['corechart','geochart']});
+      google.charts.setOnLoadCallback(drawCharts);
+
+      function drawCharts() {
+        // 1️⃣ Gráfico de línea: Pobreza total por año
+        var dataLine = google.visualization.arrayToDataTable([
+          ['Año', 'Pobreza Total (%)'],
+          ['2008', 44.4],
+          ['2010', 46.1],
+          ['2012', 45.5],
+          ['2014', 46.2],
+          ['2016', 43.6],
+          ['2018', 41.9]
+        ]);
+
+        var optionsLine = {
+          title: 'Pobreza Total en México (2008-2018)',
+          curveType: 'function',
+          legend: { position: 'bottom' },
+		  tooltip: { isHtml: true }
+        };
+
+        var chartLine = new google.visualization.LineChart(document.getElementById('line_chart'));
+        chartLine.draw(dataLine, optionsLine);
+
+        // 2️⃣ Mapa geográfico: Pobreza por estados (simulada)
+        var dataGeo = google.visualization.arrayToDataTable([
+          ['Estado', 'Pobreza (% de Población)'],
+          ['Aguascalientes', 26.2],
+		  ['Baja California', 23.3],
+		  ['Baja California Sur', 18.1],
+		  ['Campeche', 46.2],
+		  ['Chiapas', 76.4],
+		  ['Chihuahua', 26.3],
+		  ['Distrito Federal', 30.6],
+		  ['Coahuila', 22.5],
+		  ['Colima', 30.9],
+		  ['Durango', 37.3],
+		  ['Guanajuato', 43.4],
+		  ['Guerrero', 66.5],
+		  ['Hidalgo', 43.8],
+		  ['Jalisco', 28.4],
+		  ['México', 42.7],
+		  ['Michoacán', 46.0],
+		  ['Morelos', 50.8],
+		  ['Nayarit', 34.8],
+		  ['Nuevo León', 14.5],
+		  ['Oaxaca', 66.4],
+		  ['Puebla', 58.9],
+		  ['Querétaro', 27.6],
+		  ['Quintana Roo', 27.6],
+		  ['San Luis Potosí', 43.4],
+		  ['Sinaloa', 30.9],
+		  ['Sonora', 28.2],
+		  ['Tabasco', 53.6],
+		  ['Tamaulipas', 35.1],
+		  ['Tlaxcala', 48.4],
+		  ['Veracruz',61.8],
+		  ['Yucatán', 40.8],
+		  ['Zacatecas', 46.8]
+        ]);
+
+        var optionsGeo = {
+		title: 'Porcentaje de Personas en Situación de Pobreza 2018',
+          region: 'MX',
+          displayMode: 'regions',
+          resolution: 'provinces',
+          colorAxis: {colors: ['#FFE0B2', '#FF6F00']}
+        };
+
+        var chartGeo = new google.visualization.GeoChart(document.getElementById('geo_chart'));
+        chartGeo.draw(dataGeo, optionsGeo);
+
+        // 3️⃣ Columnas apiladas: 
+        var dataColumn = google.visualization.arrayToDataTable([
+          ['Año', 'Menores de 18', 'Adolescentes y jovenes', 'Adultos Mayores'],
+          ['2008', 53.3, 43.0, 44.9],
+          ['2010', 53.7, 46.0, 45.7],
+          ['2012', 53.8, 44.9, 45.8],
+          ['2014', 53.9, 47.1, 45.9],
+          ['2016', 51.1, 44.3, 41.1],
+          ['2018', 49.6, 42.4, 41.1]
+        ]);
+
+        var optionsColumn = {
+          title: 'Pobreza por grupo de edad(2008-2018)',
+          isStacked: true,
+          legend: { position: 'bottom' }
+        };
+
+        var chartColumn = new google.visualization.ColumnChart(document.getElementById('column_chart'));
+        chartColumn.draw(dataColumn, optionsColumn);
+
+        // 4️⃣ Área: Evolución de población en pobreza extrema
+        var dataArea = google.visualization.arrayToDataTable([
+          ['Año', 'Vulnerables (%)'],
+          ['2008', 11.0],
+          ['2010', 11.3],
+          ['2012', 9.8],
+          ['2014', 9.5],
+          ['2016', 7.6],
+          ['2018', 7.4]
+        ]);
+
+        var optionsArea = {
+          title: 'Población Vulnerable en México (2008-2018) En Pobreza Extrema',
+          legend: { position: 'bottom' },
+          colors: ['#1E88E5']
+        };
+
+        var chartArea = new google.visualization.AreaChart(document.getElementById('area_chart'));
+        chartArea.draw(dataArea, optionsArea);
+
+        // 5️⃣ Barras horizontales: 
+        var dataBar = google.visualization.arrayToDataTable([
+          ['Año', '%Hombres','%Mujeres'],
+          ['2008', 44.0,44.6],
+          ['2010', 46.0,46.2],
+          ['2012', 45.1,45.9],
+          ['2014', 46.0,46.3],
+          ['2016', 43.0,44.0],
+          ['2018', 41.4,42.4]
+        ]);
+
+        var optionsBar = {
+          title: 'Población en Situación de Pobreza Segun el Genero',
+          legend: { position: 'bottom' },
+          bars: 'horizontal',
+          colors: ['#FF7043','#1E88E5']
+        };
+
+        var chartBar = new google.visualization.BarChart(document.getElementById('bar_chart'));
+        chartBar.draw(dataBar, optionsBar);
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Panel de Pobreza en México 2008-2018</h1>
+    <div id="line_chart" style="width: 700px; height: 400px;"></div>
+    <div id="geo_chart" style="width: 700px; height: 400px;"></div>
+    <div id="column_chart" style="width: 700px; height: 400px;"></div>
+    <div id="area_chart" style="width: 700px; height: 400px;"></div>
+    <div id="bar_chart" style="width: 700px; height: 400px;"></div>
+  </body>
+</html>
